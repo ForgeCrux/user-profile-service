@@ -1,0 +1,146 @@
+{
+  "microserviceId" : "6a7c5382a6ecca344572aef7",
+  "mocks" : [ {
+    "id" : "39dbb422-6213-4cce-82ca-7c48559f56ad",
+    "microserviceId" : "6a7c5382a6ecca344572aef7",
+    "specMetadataId" : "6a7c538ae3a11656ce535574",
+    "apiSpecName" : "User Profile Service",
+    "name" : "mock-user-profile-service",
+    "mockServiceName" : "mock-user-profile-service",
+    "mockServerUrl" : "https://forgesphere.probestack.io/mock-api/v1/api/mocks/mock-ff88cb1f",
+    "responseLatencyMs" : 0,
+    "mockUrl" : "mock-ff88cb1f",
+    "isPrivate" : true,
+    "delayMs" : 0,
+    "requestCount" : 7,
+    "createdAt" : "2026-08-12T11:06:05.486Z",
+    "updatedAt" : "2026-08-12T11:06:12.529Z",
+    "endpoints" : [ {
+      "id" : "ebdade77-528d-442a-ad56-b51fcfcd33db",
+      "mockId" : "39dbb422-6213-4cce-82ca-7c48559f56ad",
+      "path" : "/profiles/{userId}",
+      "method" : "GET",
+      "responseStatus" : 200,
+      "responseHeaders" : {
+        "Content-Type" : "application/json"
+      },
+      "responseBody" : "{\"id\":\"a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11\",\"name\":\"John Doe\",\"email\":\"john.doe@example.com\",\"phone\":\"+1-555-123-4567\",\"bio\":\"Software engineer & open-source enthusiast\",\"defaultAddressId\":\"00000000-0000-0000-0000-000000000000\",\"createdAt\":\"2024-01-01T00:00:00Z\",\"updatedAt\":\"2024-01-01T00:00:00Z\"}",
+      "delayMs" : 0,
+      "isActive" : true,
+      "requestBodySample" : null,
+      "validationMode" : "NONE",
+      "validationSchema" : null,
+      "validateMethod" : true,
+      "createdAt" : "2026-08-12T11:06:05.522Z",
+      "updatedAt" : "2026-08-12T11:06:05.523Z"
+    }, {
+      "id" : "ae7a9f88-50f2-4087-b314-0025b47fc17e",
+      "mockId" : "39dbb422-6213-4cce-82ca-7c48559f56ad",
+      "path" : "/profiles/{userId}",
+      "method" : "PUT",
+      "responseStatus" : 200,
+      "responseHeaders" : {
+        "Content-Type" : "application/json"
+      },
+      "responseBody" : "{\"id\":\"a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11\",\"name\":\"John Doe\",\"email\":\"john.doe@example.com\",\"phone\":\"+1-555-123-4567\",\"bio\":\"Software engineer & open-source enthusiast\",\"defaultAddressId\":\"00000000-0000-0000-0000-000000000000\",\"createdAt\":\"2024-01-01T00:00:00Z\",\"updatedAt\":\"2024-01-01T00:00:00Z\"}",
+      "delayMs" : 0,
+      "isActive" : true,
+      "requestBodySample" : "{\"name\":\"Johnathan Doe\",\"email\":\"johnathan.doe@example.com\",\"phone\":\"+1-555-987-6543\",\"bio\":\"Senior full-stack developer\"}",
+      "validationMode" : "NONE",
+      "validationSchema" : null,
+      "validateMethod" : true,
+      "createdAt" : "2026-08-12T11:06:05.534Z",
+      "updatedAt" : "2026-08-12T11:06:05.535Z"
+    }, {
+      "id" : "79c4968f-26dd-4f9a-ab1b-204356f107ce",
+      "mockId" : "39dbb422-6213-4cce-82ca-7c48559f56ad",
+      "path" : "/profiles/{userId}/addresses",
+      "method" : "GET",
+      "responseStatus" : 200,
+      "responseHeaders" : {
+        "Content-Type" : "application/json"
+      },
+      "responseBody" : "[{\"id\":\"00000000-0000-0000-0000-000000000000\",\"type\":\"SHIPPING\",\"line1\":\"123 Main Street\",\"line2\":\"Apt 4B\",\"city\":\"New York\",\"state\":\"NY\",\"country\":\"USA\",\"postalCode\":\"10001\",\"isDefault\":true}]",
+      "delayMs" : 0,
+      "isActive" : true,
+      "requestBodySample" : null,
+      "validationMode" : "NONE",
+      "validationSchema" : null,
+      "validateMethod" : true,
+      "createdAt" : "2026-08-12T11:06:05.545Z",
+      "updatedAt" : "2026-08-12T11:06:05.545Z"
+    }, {
+      "id" : "7cf3a1bf-1260-4851-9921-dc95baaceb80",
+      "mockId" : "39dbb422-6213-4cce-82ca-7c48559f56ad",
+      "path" : "/profiles/{userId}/addresses",
+      "method" : "POST",
+      "responseStatus" : 201,
+      "responseHeaders" : {
+        "Content-Type" : "application/json"
+      },
+      "responseBody" : "{\"id\":\"00000000-0000-0000-0000-000000000000\",\"type\":\"SHIPPING\",\"line1\":\"123 Main Street\",\"line2\":\"Apt 4B\",\"city\":\"New York\",\"state\":\"NY\",\"country\":\"USA\",\"postalCode\":\"10001\",\"isDefault\":true}",
+      "delayMs" : 0,
+      "isActive" : true,
+      "requestBodySample" : "{\"type\":\"SHIPPING\",\"line1\":\"123 Main Street\",\"line2\":\"Apt 4B\",\"city\":\"New York\",\"state\":\"NY\",\"country\":\"USA\",\"postalCode\":\"10001\",\"isDefault\":false}",
+      "validationMode" : "NONE",
+      "validationSchema" : null,
+      "validateMethod" : true,
+      "createdAt" : "2026-08-12T11:06:05.555Z",
+      "updatedAt" : "2026-08-12T11:06:05.555Z"
+    }, {
+      "id" : "1d5e7bb4-008e-409d-ad30-8d69c59dd23b",
+      "mockId" : "39dbb422-6213-4cce-82ca-7c48559f56ad",
+      "path" : "/profiles/{userId}/addresses/{addressId}",
+      "method" : "DELETE",
+      "responseStatus" : 204,
+      "responseHeaders" : {
+        "Content-Type" : "application/json"
+      },
+      "responseBody" : "{}",
+      "delayMs" : 0,
+      "isActive" : true,
+      "requestBodySample" : null,
+      "validationMode" : "NONE",
+      "validationSchema" : null,
+      "validateMethod" : true,
+      "createdAt" : "2026-08-12T11:06:05.566Z",
+      "updatedAt" : "2026-08-12T11:06:05.567Z"
+    }, {
+      "id" : "fba8a3c4-e88d-4d8a-9c0e-8577ae0258f4",
+      "mockId" : "39dbb422-6213-4cce-82ca-7c48559f56ad",
+      "path" : "/profiles/{userId}/preferences",
+      "method" : "GET",
+      "responseStatus" : 200,
+      "responseHeaders" : {
+        "Content-Type" : "application/json"
+      },
+      "responseBody" : "{\"userId\":\"00000000-0000-0000-0000-000000000000\",\"emailNotifications\":true,\"smsNotifications\":false,\"pushNotifications\":true,\"marketingEmails\":false,\"privacyPublicProfile\":false,\"updatedAt\":\"2024-01-01T00:00:00Z\"}",
+      "delayMs" : 0,
+      "isActive" : true,
+      "requestBodySample" : null,
+      "validationMode" : "NONE",
+      "validationSchema" : null,
+      "validateMethod" : true,
+      "createdAt" : "2026-08-12T11:06:05.580Z",
+      "updatedAt" : "2026-08-12T11:06:05.581Z"
+    }, {
+      "id" : "95eb0cd7-c656-486b-83f1-1f7b8b6b3138",
+      "mockId" : "39dbb422-6213-4cce-82ca-7c48559f56ad",
+      "path" : "/profiles/{userId}/preferences",
+      "method" : "PUT",
+      "responseStatus" : 200,
+      "responseHeaders" : {
+        "Content-Type" : "application/json"
+      },
+      "responseBody" : "{\"userId\":\"00000000-0000-0000-0000-000000000000\",\"emailNotifications\":true,\"smsNotifications\":false,\"pushNotifications\":true,\"marketingEmails\":false,\"privacyPublicProfile\":false,\"updatedAt\":\"2024-01-01T00:00:00Z\"}",
+      "delayMs" : 0,
+      "isActive" : true,
+      "requestBodySample" : "{\"emailNotifications\":false,\"smsNotifications\":false,\"pushNotifications\":false,\"marketingEmails\":false,\"privacyPublicProfile\":false}",
+      "validationMode" : "NONE",
+      "validationSchema" : null,
+      "validateMethod" : true,
+      "createdAt" : "2026-08-12T11:06:05.591Z",
+      "updatedAt" : "2026-08-12T11:06:05.591Z"
+    } ]
+  } ]
+}

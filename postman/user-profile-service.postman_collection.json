@@ -1,0 +1,208 @@
+{
+  "info" : {
+    "name" : "user-profile-service Postman Collection",
+    "description" : "Manages user profiles, addresses, and notification preferences.\nThis API is used as the source specification to automatically generate\nan API Gateway proxy (Kong or Apigee) with routing, authentication,\nrate limiting, and caching policies.\n\n\nOpenAPI version: 1.0.0",
+    "schema" : "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth" : {
+    "type" : "bearer",
+    "bearer" : [ {
+      "key" : "token",
+      "value" : "{{accessToken}}",
+      "type" : "string"
+    } ]
+  },
+  "variable" : [ {
+    "key" : "baseUrl",
+    "value" : "https://gateway.probestack.io/user/v1",
+    "type" : "string",
+    "description" : "Override with the base URL of the deployed Apigee proxy."
+  }, {
+    "key" : "accessToken",
+    "value" : "",
+    "type" : "string"
+  }, {
+    "key" : "userId",
+    "value" : "",
+    "type" : "string",
+    "description" : "Unique user identifier"
+  }, {
+    "key" : "type",
+    "value" : "",
+    "type" : "string",
+    "description" : "Filter addresses by type"
+  }, {
+    "key" : "addressId",
+    "value" : "",
+    "type" : "string"
+  } ],
+  "item" : [ {
+    "name" : "Get user profile",
+    "request" : {
+      "method" : "GET",
+      "description" : "Get user profile\n\nResponses:\n- 200: User profile fetched successfully\n- 401: Missing or invalid API Key.\n- 404: Resource not found.\n- 500: Internal server error.",
+      "header" : [ ],
+      "url" : {
+        "raw" : "{{baseUrl}}/profiles/:userId",
+        "host" : [ "{{baseUrl}}" ],
+        "path" : [ "profiles", ":userId" ],
+        "variable" : [ {
+          "key" : "userId",
+          "value" : "{{userId}}",
+          "description" : "Unique user identifier"
+        } ]
+      }
+    },
+    "response" : [ ]
+  }, {
+    "name" : "Update user profile",
+    "request" : {
+      "method" : "PUT",
+      "description" : "Update user profile\n\nResponses:\n- 200: Profile updated successfully\n- 400: Invalid request payload or parameters.\n- 401: Missing or invalid API Key.\n- 404: Resource not found.\n- 500: Internal server error.",
+      "header" : [ {
+        "key" : "Content-Type",
+        "value" : "application/json",
+        "type" : "text"
+      } ],
+      "body" : {
+        "mode" : "raw",
+        "raw" : "{}",
+        "options" : {
+          "raw" : {
+            "language" : "json"
+          }
+        }
+      },
+      "url" : {
+        "raw" : "{{baseUrl}}/profiles/:userId",
+        "host" : [ "{{baseUrl}}" ],
+        "path" : [ "profiles", ":userId" ],
+        "variable" : [ {
+          "key" : "userId",
+          "value" : "{{userId}}"
+        } ]
+      }
+    },
+    "response" : [ ]
+  }, {
+    "name" : "List user addresses",
+    "request" : {
+      "method" : "GET",
+      "description" : "List user addresses\n\nResponses:\n- 200: Addresses fetched successfully\n- 401: Missing or invalid API Key.\n- 404: Resource not found.\n- 500: Internal server error.",
+      "header" : [ ],
+      "url" : {
+        "raw" : "{{baseUrl}}/profiles/:userId/addresses?type={{type}}",
+        "host" : [ "{{baseUrl}}" ],
+        "path" : [ "profiles", ":userId", "addresses" ],
+        "query" : [ {
+          "key" : "type",
+          "value" : "{{type}}",
+          "disabled" : true,
+          "description" : "Filter addresses by type"
+        } ],
+        "variable" : [ {
+          "key" : "userId",
+          "value" : "{{userId}}"
+        } ]
+      }
+    },
+    "response" : [ ]
+  }, {
+    "name" : "Add a new address",
+    "request" : {
+      "method" : "POST",
+      "description" : "Add a new address\n\nResponses:\n- 201: Address added successfully\n- 400: Invalid request payload or parameters.\n- 401: Missing or invalid API Key.\n- 500: Internal server error.",
+      "header" : [ {
+        "key" : "Content-Type",
+        "value" : "application/json",
+        "type" : "text"
+      } ],
+      "body" : {
+        "mode" : "raw",
+        "raw" : "{}",
+        "options" : {
+          "raw" : {
+            "language" : "json"
+          }
+        }
+      },
+      "url" : {
+        "raw" : "{{baseUrl}}/profiles/:userId/addresses",
+        "host" : [ "{{baseUrl}}" ],
+        "path" : [ "profiles", ":userId", "addresses" ],
+        "variable" : [ {
+          "key" : "userId",
+          "value" : "{{userId}}"
+        } ]
+      }
+    },
+    "response" : [ ]
+  }, {
+    "name" : "Delete an address",
+    "request" : {
+      "method" : "DELETE",
+      "description" : "Delete an address\n\nResponses:\n- 204: Address deleted successfully (no content)\n- 401: Missing or invalid API Key.\n- 404: Resource not found.\n- 500: Internal server error.",
+      "header" : [ ],
+      "url" : {
+        "raw" : "{{baseUrl}}/profiles/:userId/addresses/:addressId",
+        "host" : [ "{{baseUrl}}" ],
+        "path" : [ "profiles", ":userId", "addresses", ":addressId" ],
+        "variable" : [ {
+          "key" : "userId",
+          "value" : "{{userId}}"
+        }, {
+          "key" : "addressId",
+          "value" : "{{addressId}}"
+        } ]
+      }
+    },
+    "response" : [ ]
+  }, {
+    "name" : "Get user preferences",
+    "request" : {
+      "method" : "GET",
+      "description" : "Get user preferences\n\nResponses:\n- 200: Preferences fetched successfully\n- 401: Missing or invalid API Key.\n- 404: Resource not found.\n- 500: Internal server error.",
+      "header" : [ ],
+      "url" : {
+        "raw" : "{{baseUrl}}/profiles/:userId/preferences",
+        "host" : [ "{{baseUrl}}" ],
+        "path" : [ "profiles", ":userId", "preferences" ],
+        "variable" : [ {
+          "key" : "userId",
+          "value" : "{{userId}}"
+        } ]
+      }
+    },
+    "response" : [ ]
+  }, {
+    "name" : "Update user preferences",
+    "request" : {
+      "method" : "PUT",
+      "description" : "Update user preferences\n\nResponses:\n- 200: Preferences updated successfully\n- 400: Invalid request payload or parameters.\n- 401: Missing or invalid API Key.\n- 404: Resource not found.\n- 500: Internal server error.",
+      "header" : [ {
+        "key" : "Content-Type",
+        "value" : "application/json",
+        "type" : "text"
+      } ],
+      "body" : {
+        "mode" : "raw",
+        "raw" : "{}",
+        "options" : {
+          "raw" : {
+            "language" : "json"
+          }
+        }
+      },
+      "url" : {
+        "raw" : "{{baseUrl}}/profiles/:userId/preferences",
+        "host" : [ "{{baseUrl}}" ],
+        "path" : [ "profiles", ":userId", "preferences" ],
+        "variable" : [ {
+          "key" : "userId",
+          "value" : "{{userId}}"
+        } ]
+      }
+    },
+    "response" : [ ]
+  } ]
+}
